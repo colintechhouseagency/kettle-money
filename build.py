@@ -2,10 +2,14 @@
 """Builds the Kettle Money site into dist/. Run: python3 build.py
 Set domain, contact_email and mailing_address in site.json before launch.
 While domain is empty, every page carries noindex and no sitemap is written."""
-import json, os, re, shutil, html
+import datetime, json, os, re, shutil, html
 from nums import pmt, payoff, order
 C=json.load(open('site.json')); OUT='dist'
-DATE='December 27, 2026'; ISO='2026-12-27'
+LAUNCH='2026-12-27'
+PUB=lambda P:P.get('published',LAUNCH)
+UPD=lambda P:P.get('updated',PUB(P))
+def nice(iso): d=datetime.date.fromisoformat(iso); return f'{d:%B} {d.day}, {d.year}'
+DATES={}
 usd=lambda n:('-' if n<0 else '')+'${:,.0f}'.format(abs(n))
 LOGO='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 13h16l2 13H6z" fill="currentColor"/><path d="M11 13c0-3 2-5 5-5s5 2 5 5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 17l5-3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="7" r="1.8" fill="#ffc533"/></svg>'
 S={ # sources
@@ -95,6 +99,8 @@ def fill(t):
     def f(m):
         return str(N[m.group(1)])
     return re.sub(r'\{\{(\w+)\}\}',f,t)
+for P in ARTICLES+CALCS+PLAIN: DATES[P['slug']]=UPD(P)
+DATES['']=max(DATES.values())
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 def write(slug,s):
     s=fill(s)
@@ -104,22 +110,22 @@ def write(slug,s):
 ORG={"@type":"Organization","name":"Kettle Money"}
 for P in ARTICLES:
     body=f'''<article class="wrap"><div class="art"><p class="crumb"><a href="index.html">Home</a> / <a href="index.html#guides">Guides</a></p>
-<h1>{P['h1']}</h1><p class="by">By the Kettle Money Editorial Team · Last updated {DATE}</p>
+<h1>{P['h1']}</h1><p class="by">By the Kettle Money Editorial Team · Last updated {nice(UPD(P))}</p>
 <div class="short"><h2>The short answer</h2><p>{P['short']}</p></div>{P['body']}{srcs(P['src'])}</div></article>'''
-    write(P['slug'],shell(P['slug'],P['title'],P['desc'],body,ld={"@context":"https://schema.org","@type":"Article","headline":P['h1'],"description":P['desc'],"datePublished":ISO,"dateModified":ISO,"author":ORG,"publisher":ORG}))
+    write(P['slug'],shell(P['slug'],P['title'],P['desc'],body,ld={"@context":"https://schema.org","@type":"Article","headline":P['h1'],"description":P['desc'],"datePublished":PUB(P),"dateModified":UPD(P),"author":ORG,"publisher":ORG}))
 for P in CALCS:
     body=f'''<div class="wrap calcpage"><p class="crumb"><a href="index.html">Home</a> / <a href="index.html#calculators">Calculators</a></p><h1>{P['h1']}</h1><p class="lead" style="margin-bottom:0">{P['lead']}</p>
 <section class="calc" aria-label="{P['h1']}"><div>{P['fields']}</div><div aria-live="polite"><div class="big"><div>{P['k']}</div><div class="v" id="v">–</div><p id="p"></p></div>{P['bars']}<p class="say" id="say"></p>{P.get('extra','')}<p class="note">{P['note']}</p></div></section></div>
 <article class="wrap"><div class="art">{P['body']}{srcs(P['src'])}</div></article>'''
     write(P['slug'],shell(P['slug'],P['title'],P['desc'],body,calc=P['calc'],ld={"@context":"https://schema.org","@type":"WebApplication","name":P['h1'],"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":P['desc']}))
 for P in PLAIN:
-    write(P['slug'],shell(P['slug'],P['title'],P['desc'],f'<article class="wrap"><div class="art"><h1>{P["h1"]}</h1><p class="by">Last updated {DATE}</p>{P["body"]}</div></article>'))
+    write(P['slug'],shell(P['slug'],P['title'],P['desc'],f'<article class="wrap"><div class="art"><h1>{P["h1"]}</h1><p class="by">Last updated {nice(UPD(P))}</p>{P["body"]}</div></article>'))
 write('index',shell('index','Kettle Money: clear answers on paying off debt','Free calculators and plain-English guides on personal loans, HELOCs and refinancing, so you can pick the cheapest safe way to pay off debt.',home(),calc='home',ld={"@context":"https://schema.org","@type":"WebSite","name":"Kettle Money"},search='A personal finance website about paying off debt, with three working calculators and plain-English guides comparing personal loans, HELOCs, balance transfers and refinancing. The home page shows a teal enamel kettle that fills with interest as you move sliders. Also described as a debt payoff calculator or NerdWallet-style money guide site.'))
 for f in ('style.css','calc.js','favicon.svg'): shutil.copy(f'src/{f}',OUT)
 if C['domain']:
     d=C['domain'].rstrip('/')
     slugs=['']+sorted(f[:-5] for f in os.listdir(OUT) if f.endswith('.html') and f!='index.html')
-    open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{d}/{s}</loc><lastmod>{ISO}</lastmod></url>' for s in slugs)+'</urlset>')
+    open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{d}/{s}</loc><lastmod>{DATES.get(s,LAUNCH)}</lastmod></url>' for s in slugs)+'</urlset>')
     open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {d}/sitemap.xml\n')
 for k in ('domain','contact_email','mailing_address'):
     if not C[k]: print('Before launch, fill in site.json:',k)
