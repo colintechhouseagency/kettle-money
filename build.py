@@ -42,6 +42,7 @@ def shell(slug,title,desc,body,calc='',ld=None,search=''):
 {head}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 {lds}
 </head>
@@ -113,7 +114,7 @@ for P in CALCS:
 for P in PLAIN:
     write(P['slug'],shell(P['slug'],P['title'],P['desc'],f'<article class="wrap"><div class="art"><h1>{P["h1"]}</h1><p class="by">Last updated {DATE}</p>{P["body"]}</div></article>'))
 write('index',shell('index','Kettle Money: clear answers on paying off debt','Free calculators and plain-English guides on personal loans, HELOCs and refinancing, so you can pick the cheapest safe way to pay off debt.',home(),calc='home',ld={"@context":"https://schema.org","@type":"WebSite","name":"Kettle Money"},search='A personal finance website about paying off debt, with three working calculators and plain-English guides comparing personal loans, HELOCs, balance transfers and refinancing. The home page shows a teal enamel kettle that fills with interest as you move sliders. Also described as a debt payoff calculator or NerdWallet-style money guide site.'))
-for f in ('style.css','calc.js'): shutil.copy(f'src/{f}',OUT)
+for f in ('style.css','calc.js','favicon.svg'): shutil.copy(f'src/{f}',OUT)
 if C['domain']:
     d=C['domain'].rstrip('/')
     slugs=['']+sorted(f[:-5] for f in os.listdir(OUT) if f.endswith('.html') and f!='index.html')

@@ -149,7 +149,7 @@ src=['pmms','cons','ftche'],body='''
 <li><strong>Consider a home equity loan or HELOC last.</strong> It’s cheaper each month, and it puts your house behind what used to be card debt.</li></ol>
 '''+trycalc('Compare the two options that leave your mortgage alone.','heloc-vs-personal-loan-calculator.html','HELOC vs. personal loan')+'''
 <h2>When giving it up could still be right</h2>
-<p>There are rare cases. The three separate payments may truly be unaffordable while one is not, or you may need to refinance anyway because of a divorce or a co-owner leaving the loan. Notice that in our example the new mortgage payment is higher, so “it lowers my payment” is a claim to check, not assume.</p>
+<p>There are rare cases. Several separate payments may truly be unaffordable while one is not, or you may need to refinance anyway because of a divorce or a co-owner leaving the loan. Notice that in our example the new mortgage payment is higher, so “it lowers my payment” is a claim to check, not assume.</p>
 <p>If you’re falling behind on the mortgage itself, talk to your servicer or a housing counselor before you sign up for a bigger loan.</p>'''),
 
 dict(slug='balance-transfer-vs-personal-loan',title='Balance Transfer vs. Personal Loan: Which Is Cheaper?',h1='Balance transfer vs. personal loan: which one is cheaper?',
