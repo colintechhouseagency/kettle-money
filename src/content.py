@@ -224,7 +224,7 @@ dict(slug='about',title='About Kettle Money',h1='About Kettle Money',desc='Who r
 <h2>What we are not</h2>
 <p>We’re not a lender, a loan broker, a financial advisor, a tax advisor or a law firm, and nobody here claims to be one. Our guides are general education. For advice about your own situation, talk to a licensed professional or a nonprofit credit counselor.</p>
 <h2>Found a mistake?</h2>
-<p>We want to fix it. {'Email '+C['contact_email']+' with the page and what looks wrong.' if C['contact_email'] else 'A contact address will be listed here at launch.'}</p>'''),
+<p>We want to fix it. {'Email '+C['contact_email']+' with the page and what looks wrong.' if C['contact_email'] else 'We’re setting up a contact address and will list it here soon.'}</p>'''),
 dict(slug='how-we-make-money',title='How Kettle Money Makes Money',h1='How we make money',desc='We don’t earn anything from this site today. Here’s what will change if that does.',body='''
 <p><strong>Right now, we don’t.</strong> No lender pays us, there are no affiliate links on this site, and nothing here is sponsored.</p>
 <h2>What may change</h2>
@@ -243,5 +243,5 @@ dict(slug='privacy',title='Privacy Policy | Kettle Money',h1='Privacy policy',de
 <h2>If this changes</h2>
 <p>If we add analytics, email sign-ups or partner links, we’ll update this page first and change the date at the top.</p>
 <h2>Contact</h2>
-<p>{' · '.join(x for x in ('Kettle Money',C['mailing_address'],C['contact_email']) if x)}{'' if C['contact_email'] else '. Contact details will be listed here at launch.'}</p>'''),
+<p>{' · '.join(x for x in ('Kettle Money',C['mailing_address'],C['contact_email']) if x)}{'' if C['contact_email'] else '. We’re setting up a contact address and will list it here soon.'}</p>'''),
 ]
