@@ -24,11 +24,12 @@ S={ # sources
 'preq':('Experian: Prequalified vs. preapproved','https://www.experian.com/blogs/ask-experian/pre-approved-vs-pre-qualified-whats-the-difference/'),
 }
 NAV=[('index.html#calculators','Calculators'),('index.html#guides','Guides'),('about.html','About'),('how-we-make-money.html','How we make money')]
+mail=lambda:f'<a href="mailto:{C["contact_email"]}">{C["contact_email"]}</a>' if C['contact_email'] else ''
 def shell(slug,title,desc,body,calc='',ld=None,search=''):
     d=C['domain'].rstrip('/')
     head=f'<link rel="canonical" href="{d}/{"" if slug=="index" else slug}">' if d else '<meta name="robots" content="noindex">'
     nav=''.join(f'<a href="{h}"{" aria-current=page" if h==slug+".html" else ""}>{t}</a>' for h,t in NAV)
-    addr=' · '.join(html.escape(x) for x in (C['mailing_address'],C['contact_email']) if x)
+    addr=' · '.join(x for x in (html.escape(C['mailing_address']),mail()) if x)
     lds=f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>' if ld else ''
     return f'''<!DOCTYPE html>
 <html lang="en">
