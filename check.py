@@ -17,7 +17,9 @@ for f in pages:
     for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S): json.loads(j)
 js = '''const K=require("./src/calc.js"),a=require("assert"),n=(x,y)=>a(Math.abs(x-y)<1,x+" vs "+y);
 n(K.pmt(280000,3,300),1327.79);n(K.payoff(15000,22.36,500).interest,7174.07);n(K.loan(15000,11.9,3,5).cost,3852.58);
-a(K.payoff(1000,36,20)===null);a(K.refi({balance:3e5,rate:8,yearsLeft:28,newRate:7.21,newTerm:30,costPct:3}).trueBE===47);n(K.heloc(30000,8.5,5,500,2).cost,8574.52)'''
+a(K.payoff(1000,36,20)===null);a(K.refi({balance:3e5,rate:8,yearsLeft:28,newRate:7.21,newTerm:30,costPct:3}).trueBE===47);n(K.heloc(30000,8.5,5,500,2).cost,8574.52);
+const u=K.util([[2400,3000],[900,6000],[0,0]]);n(u.pct,36.67);a(u.to(30)===600&&u.to(10)===2400&&u.card===1);a(K.util([[5,0]])===null);
+a(K.fund(9000,500,300,0).months===29);a(K.fund(9000,500,0,0)===null);a(K.life({income:60000,years:15,debts:220000,education:50000,final:15000,savings:40000,coverage:60000}).gap===1085000)'''
 if subprocess.run(['node', '-e', js]).returncode: bad.append(('calc.js', 'math test failed'))
 for b in bad: print('FAIL', *b)
 print(len(pages), 'pages checked,', len(bad), 'problems'); sys.exit(bool(bad))

@@ -90,3 +90,6 @@ footer p{max-width:78ch;margin:0 0 10px}
 @media(max-width:480px){table{font-size:14.5px}th,td{padding-right:8px}td.n,th.n{padding-left:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .tint .g2 h2{margin-bottom:14px}
+
+.art .item h3{margin:0 0 6px}
+.topic{font-size:22px;margin:34px 0 12px}.topic:first-of-type{margin-top:0}.topic a{color:inherit;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:6px}

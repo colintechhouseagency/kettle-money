@@ -25,10 +25,13 @@ def home():
 {card('debt-payoff-calculator','Debt payoff','When you’ll be debt-free, what the interest costs, and what a lower rate would change.','tile',go('Open calculator'))}
 {card('heloc-vs-personal-loan-calculator','HELOC vs. personal loan','The full cost of each one, fees included, and what happens if the HELOC rate climbs.','tile',go('Open calculator'))}
 {card('refinance-break-even-calculator','Refinance break-even','How long you’d need to stay in your home before a new mortgage pays for itself.','tile',go('Open calculator'))}
+{card('credit-utilization-calculator','Credit utilization','How much of your card limits you’re using, and what to pay to get under 30%.','tile',go('Open calculator'))}
+{card('emergency-fund-calculator','Emergency fund','What to aim for, and how long it takes to get there.','tile',go('Open calculator'))}
+{card('life-insurance-calculator','Life insurance','What your family would need, minus what they’d already have.','tile',go('Open calculator'))}
 </div></div></section>
-<section class="s" id="guides"><div class="wrap"><h2>Understand your options</h2><p class="lead">Each guide starts with the short answer, shows the math, and lists its sources.</p><div class="g2">
-{''.join(card(P['slug'],P['h1'],P['desc']) for P in ARTICLES)}
-</div></div></section>
+<section class="s" id="guides"><div class="wrap"><h2>Understand your options</h2><p class="lead">Each guide starts with the short answer, shows the math, and lists its sources.</p><h3 class="topic">Debt and home loans</h3><div class="g2">
+{''.join(card(P['slug'],P['h1'],P['desc']) for P in ARTICLES if not P.get('hub'))}
+</div>{''.join(f'<h3 class="topic"><a href="{H["slug"]}.html">{H["name"]}</a></h3><div class="g2">'+''.join(card(P['slug'],P['h1'],P['desc']) for P in ARTICLES if P.get('hub')==H['slug'])+'</div>' for H in HUBS)}</div></section>
 <section class="s tint"><div class="wrap"><div class="g2"><div><h2>Sometimes the answer is no new loan</h2></div><div><p style="margin-top:0">Borrowing to pay off debt only works if the new loan costs less and the old balances stay at zero. If you’re missing payments or can’t see a way through, a nonprofit credit counselor may be a better first call than any lender.</p><p style="margin-bottom:0"><a href="{S['couns'][1]}">See how the CFPB compares credit counseling with debt settlement</a></p></div></div></div></section>'''
 
 ARTICLES=[
@@ -51,7 +54,7 @@ src=['cons','g19','preq','couns'],body='''
 <li><strong>Whether the rate can change.</strong> The CFPB warns that some low rates are temporary and rise later.</li>
 <li><strong>Prepayment penalty.</strong> You want to be able to pay it off early for free.</li></ul>
 <h2>Shopping without hurting your credit</h2>
-<p>Many lenders let you prequalify with a soft credit check, which doesn’t affect your score. A full application usually means a hard check, which can lower it a little for a while. Confirm which one you’re agreeing to, compare a few prequalified offers, then apply for one.</p>
+<p>Many lenders let you prequalify with a soft credit check, which doesn’t affect your score. A full application usually means a hard check, which can lower it a little for a while. Confirm which one you’re agreeing to, compare a few prequalified offers, then apply for one. See <a href="credit-score-for-personal-loan.html">what each score range tends to pay</a>.</p>
 <h2>When to skip it</h2>
 <ul><li>The APR you’re offered is close to what your cards charge now.</li><li>You could clear the cards within a year by paying more each month.</li><li>Spending is still higher than income. The CFPB is blunt about this: consolidating may only postpone the problem.</li><li>You’re already behind. Talk to a nonprofit credit counselor first.</li></ul>
 <p>Be careful with ads for “debt consolidation” that are really debt settlement. Those companies often charge up front and may tell you to stop paying your creditors, which is a very different and riskier thing.</p>
@@ -99,7 +102,7 @@ src=['pmms','fedrefi'],body='''
 <p>At 7.75% your payment falls by {{rcs}} a month, which looks like a win. But two extra years of payments mean {{rcx}} more over the life of the loan, plus the $9,000 to close. A lower payment and a lower cost are two different things.</p>
 '''+trycalc('Our version counts the restarted clock as well as the closing costs.','refinance-break-even-calculator.html','Find your break-even')+'''
 <h2>How to keep the savings</h2>
-<ul><li><strong>Match the years you have left.</strong> Ask for a 25-year or 20-year term, or keep making your old payment on the new loan.</li><li><strong>Get several quotes on the same day.</strong> Rates move, so compare lenders at the same moment.</li><li><strong>Read “no closing cost” carefully.</strong> The costs are usually in a higher rate or a bigger balance.</li><li><strong>Check your current loan for a prepayment penalty.</strong></li></ul>
+<ul><li><strong>Match the years you have left.</strong> Ask for a 25-year or 20-year term, or keep making your old payment on the new loan.</li><li><strong>Get several quotes on the same day.</strong> Rates move, so compare lenders at the same moment.</li><li><strong>Read “no closing cost” carefully.</strong> The costs are usually in a higher rate or a bigger balance.</li><li><strong>Check your current loan for a prepayment penalty.</strong></li><li><strong>Plan for your insurance and escrow.</strong> Here’s <a href="home-insurance-when-you-refinance.html">what happens to your home insurance when you refinance</a>.</li></ul>
 <h2>Refinancing to pay off other debt</h2>
 <p>That’s a cash-out refinance, and it’s a different decision, because you change the rate on your whole mortgage to deal with a much smaller debt. We cover it in <a href="heloc-vs-cash-out-refinance.html">HELOC vs. cash-out refinance</a>.</p>'''),
 
@@ -217,18 +220,18 @@ body='''<h2 style="margin-top:0">Cheaper isn’t the whole answer</h2><p>A HELOC
 
 PLAIN=[
 dict(slug='about',title='About Kettle Money',h1='About Kettle Money',desc='Who runs Kettle Money, how our guides are made, and what we are not.',body=f'''
-<p>Kettle Money helps people work out the cheapest safe way to pay off debt. We write guides in plain English and build calculators that show the whole cost, including the parts that lenders’ ads tend to leave out.</p>
+<p>Kettle Money helps people work out the cheapest safe way to pay off debt, and stay out of it with good credit, some savings and the right insurance. We write guides in plain English and build calculators that show the whole cost, including the parts that lenders’ ads tend to leave out.</p>
 <p>{C['owner_line']}</p>
 <h2>How we make our guides</h2>
 <ul><li>We use AI tools to help research and draft. A person reviews every page before it’s published.</li><li>Facts come from primary sources where we can find them, such as the CFPB, the FTC, the IRS, the Federal Reserve and Freddie Mac. Every guide lists its sources.</li><li>Examples are worked out with the same formulas as our calculators and labeled as illustrations.</li><li>Rates change. Each page shows when it was last updated.</li></ul>
 <h2>What we are not</h2>
-<p>We’re not a lender, a loan broker, a financial advisor, a tax advisor or a law firm, and nobody here claims to be one. Our guides are general education. For advice about your own situation, talk to a licensed professional or a nonprofit credit counselor.</p>
+<p>We’re not a lender, a loan broker, an insurance agency, a financial advisor, a tax advisor or a law firm, and nobody here claims to be one. Our guides are general education. For advice about your own situation, talk to a licensed professional or a nonprofit credit counselor.</p>
 <h2>Found a mistake?</h2>
 <p>We want to fix it. {'Email '+mail()+' with the page and what looks wrong.' if C['contact_email'] else 'We’re setting up a contact address and will list it here soon.'}</p>'''),
 dict(slug='how-we-make-money',title='How Kettle Money Makes Money',h1='How we make money',desc='We don’t earn anything from this site today. Here’s what will change if that does.',body='''
-<p><strong>Right now, we don’t.</strong> No lender pays us, there are no affiliate links on this site, and nothing here is sponsored.</p>
+<p><strong>Right now, we don’t.</strong> No lender, bank or insurer pays us, there are no affiliate links on this site, and nothing here is sponsored.</p>
 <h2>What may change</h2>
-<p>We plan to add links to lending partners later. If you click one, or apply after clicking, a partner may pay us. When that starts:</p>
+<p>We plan to add links to partners later, such as lenders. If you click one, or apply after clicking, a partner may pay us. When that starts:</p>
 <ul><li>This page will say who pays us and for what kind of action.</li><li>Paid links will be labeled right where they appear, not only here.</li><li>We’ll say plainly that we don’t cover every lender or every offer.</li></ul>
 <h2>What won’t change</h2>
 <ul><li>The calculators use the numbers you enter. Payment from a partner won’t change the math.</li><li>We’ll keep telling you when the best move is no new loan at all.</li><li>Lenders decide approvals, rates and terms. We never will.</li></ul>'''),
