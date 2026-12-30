@@ -6,7 +6,7 @@ S.update({
 'stl':('Federal Reserve Bank of St. Louis: The truth about common credit score myths','https://www.stlouisfed.org/open-vault/2026/sep/truth-about-common-credit-score-myths'),
 'expf':('Experian: What affects your credit scores?','https://www.experian.com/blogs/ask-experian/credit-education/score-basics/what-affects-your-credit-scores/'),
 'cred':('Credible: Personal loan rates by credit score, December 2025 to November 2026','https://www.credible.com/personal-loan/best-personal-loan-rates'),
-'brscore':('Bankrate: Average credit score for personal loans','https://www.bankrate.com/loans/personal-loans/average-credit-score-for-personal-loans/'),
+'brscore':('Bankrate: How to apply for a personal loan','https://www.bankrate.com/loans/personal-loans/average-credit-score-for-personal-loans/'),
 'efund':('CFPB: An essential guide to building an emergency fund','https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/'),
 'fdic':('FDIC: Understanding deposit insurance','https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance'),
 'nwavg':('NerdWallet: Average bank interest rates, using FDIC data','https://www.nerdwallet.com/banking/learn/average-rates-for-deposit-accounts'),
@@ -22,7 +22,7 @@ S.update({
 })
 
 # ---------- worked examples ----------
-for k,apr in (('a',9.59),('b',12.45),('c',19.49),('d',28.34),('e',29.99)):
+for k,apr in (('a',9.59),('b',12.45),('c',19.50),('d',28.34),('e',29.99)):
     p=pmt(15000,apr,36); N[f'sp{k}']=usd(p); N[f'si{k}']=usd(p*36-15000)
 N['sgap']=usd((pmt(15000,28.34,36)-pmt(15000,12.45,36))*36)
 def plan(split,buffer=0,card=6000,rate=22.36,total=400,apy=4.0,floor=150):
@@ -38,19 +38,19 @@ for k,a in (('x',(0,0)),('y',(0,1000)),('z',(.5,0))):
 N['pyx']=usd(N['_y']-N['_x']); N['pzx']=usd(N['_z']-N['_x'])
 N['c1k']=usd(1000*.2236)
 for y in (1,5):
-    for k,r in (('l',.39),('h',4.0)): N[f'h{k}{y}']=usd(10000*(1+r/100)**y-10000)
-N['hgap']=usd(10000*1.04-10000*1.0039)
+    for k,r in (('l',.43),('h',4.0)): N[f'h{k}{y}']=usd(10000*(1+r/100)**y-10000)
+N['hgap']=usd(10000*1.04-10000*1.0043)
 N['dedy']='{:.1f}'.format(1500/200)
 
 ARTICLES+=[
-dict(slug='credit-score-for-personal-loan',hub='credit',published=DAY,title='What Credit Score Do You Need for a Personal Loan?',h1='What credit score do you need for a personal loan?',
+dict(slug='credit-score-for-personal-loan',hub='credit',published=DAY,updated='2026-12-30',title='What Credit Score Do You Need for a Personal Loan?',h1='What credit score do you need for a personal loan?',
 desc='Some lenders accept scores under 600, but approval is only half of it. See what each score range tends to pay.',
 short='Many lenders look for a score of at least 580, and some go lower. The bigger question is what you’d pay. Below about 670, the average rate can be higher than what a credit card charges, which defeats the point of consolidating.',
 src=['cred','brscore','g19','inq','cfpbscore'],body='''
 <h2>The minimum is lower than the useful number</h2>
 <p>There’s no single cutoff. Bankrate puts the usual minimum around 580, and each lender sets its own. Income, existing debt and recent credit history count too, so a score above the line isn’t a yes.</p>
 <p>What matters more is the rate. These are averages for loans closed through one marketplace, Credible, from December 2025 through November 2026. We added what each rate would cost on $15,000 over three years.</p>
-'''+tbl(['FICO score','Average APR','Per month','Total interest'],[['800 to 850','9.59%','{{spa}}','{{sia}}'],['740 to 799','12.45%','{{spb}}','{{sib}}'],['670 to 739','19.49%','{{spc}}','{{sic}}'],['580 to 669','28.34%','{{spd}}','{{sid}}'],['Below 580','29.99%','{{spe}}','{{sie}}']])+'''
+'''+tbl(['FICO score','Average APR','Per month','Total interest'],[['800 to 850','9.59%','{{spa}}','{{sia}}'],['740 to 799','12.45%','{{spb}}','{{sib}}'],['670 to 739','19.50%','{{spc}}','{{sic}}'],['580 to 669','28.34%','{{spd}}','{{sid}}'],['Below 580','29.99%','{{spe}}','{{sie}}']])+'''
 <p class="note">Illustration only, not offers. One marketplace’s customers, so other lenders will differ. Payment and interest are our math and treat the whole APR as interest.</p>
 <p>In that data, only 23.3% of people scoring 580 to 669 prequalified, against 61.1% of those at 670 to 739.</p>
 <h2>The line that matters for paying off cards</h2>
@@ -113,15 +113,15 @@ src=['g19','brsav','efund'],body='''
 <ul><li>You already have a month or more of expenses saved</li><li>Your balances are at card-level rates</li><li>A 0% offer is about to end</li></ul>
 <p>Have more than one debt? <a href="debt-snowball-vs-avalanche.html">Snowball vs. avalanche</a> covers which one to hit first.</p>'''),
 
-dict(slug='how-high-yield-savings-works',hub='savings',published=DAY,title='How High-Yield Savings Accounts Work',h1='How does a high-yield savings account work?',
+dict(slug='how-high-yield-savings-works',hub='savings',published=DAY,updated='2026-12-30',title='How High-Yield Savings Accounts Work',h1='How does a high-yield savings account work?',
 desc='It’s a regular savings account with a better rate. What to check, what’s insured, and what the difference is worth.',
 short='A high-yield savings account works like any other savings account and pays a much higher rate. The rate can change at any time. Look for federal insurance, no monthly fee and a rate that doesn’t depend on conditions you won’t meet.',
 src=['nwavg','brsav','fdic','irsint'],body='''
 <h2>What “high-yield” means</h2>
-<p>It isn’t a legal category. It’s a label for savings accounts that pay well above average, often from online banks and credit unions. The national average savings rate is 0.39%, according to FDIC figures reported by NerdWallet in December 2026. The highest rate on Bankrate’s list on December 15 was 4.60%.</p>
+<p>It isn’t a legal category. It’s a label for savings accounts that pay well above average, often from online banks and credit unions. The national average savings rate is 0.43%, according to FDIC figures reported by NerdWallet on December 22, 2026. The highest rate on Bankrate’s list on December 15 was 4.60%.</p>
 <h2>What the difference is worth</h2>
 <p>Here’s the interest on $10,000 if you leave it alone:</p>
-'''+tbl(['Rate (APY)','After 1 year','After 5 years'],[['0.39%','{{hl1}}','{{hl5}}'],['4.00%','{{hh1}}','{{hh5}}']])+'''
+'''+tbl(['Rate (APY)','After 1 year','After 5 years'],[['0.43%','{{hl1}}','{{hl5}}'],['4.00%','{{hh1}}','{{hh5}}']])+'''
 <p class="note">Illustration only. Assumes the rate never changes, which it will. Before taxes.</p>
 <p>That’s {{hgap}} in the first year for moving money once. It won’t make you rich, but it’s one of the easier things to fix.</p>
 <h2>Is it safe?</h2>

@@ -14,7 +14,7 @@ usd=lambda n:('-' if n<0 else '')+'${:,.0f}'.format(abs(n))
 LOGO='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 13h16l2 13H6z" fill="currentColor"/><path d="M11 13c0-3 2-5 5-5s5 2 5 5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 17l5-3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="7" r="1.8" fill="#ffc533"/></svg>'
 S={ # sources
 'cons':('CFPB: What to know about consolidating credit card debt','https://www.consumerfinance.gov/ask-cfpb/what-do-i-need-to-know-if-im-thinking-about-consolidating-my-credit-card-debt-en-1861/'),
-'g19':('Federal Reserve: Consumer Credit (G.19), released November 6, 2026','https://www.federalreserve.gov/releases/g19/current/'),
+'g19':('Federal Reserve: Consumer Credit (G.19), released December 7, 2026','https://www.federalreserve.gov/releases/g19/current/'),
 'ftche':('FTC: Home equity loans and home equity lines of credit','https://consumer.ftc.gov/articles/home-equity-loans-and-home-equity-lines-credit'),
 'heloc':('CFPB: What is a home equity line of credit?','https://www.consumerfinance.gov/ask-cfpb/what-is-a-heloc-en-107/'),
 'irs':('IRS: Publication 936, Home Mortgage Interest Deduction','https://www.irs.gov/publications/p936'),

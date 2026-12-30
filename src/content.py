@@ -167,6 +167,7 @@ src=['terms','intro','cons','g19'],body='''
 '''+tbl(['Option','Per month','Cost'],[['Transfer, paid off in 15 months','{{btm}}','$240'],['Two-year personal loan','{{btq}}','{{btc}}'],['Transfer, paying only $300','$300','{{btx}}'],['Keep the card, paying $300','$300','{{ki}}']])+'''
 <p class="note">Illustration only, not offers. Cost means interest plus fees.</p>
 <p>The finished transfer is the clear winner. Even the slow transfer does well here: {{btl}} is left when the 0% ends, and it takes {{btxm}} months in all. But that result depends on never missing a payment and never adding a purchase. The loan costs more and asks less of you, because the end date is built in.</p>
+<p>To see how long your own balance would take at a different rate or payment, use the <a href="debt-payoff-calculator.html">debt payoff calculator</a>.</p>
 <h2>What goes wrong with transfers</h2>
 <ul><li><strong>New purchases get expensive.</strong> The CFPB notes you lose the grace period on new purchases until the whole balance is paid, including the transfer. Don’t shop on that card.</li><li><strong>A late payment can end the deal.</strong> Go more than 60 days late and the issuer can raise the rate on everything.</li><li><strong>Your limit may be too low.</strong> You often don’t learn it until you’re approved.</li></ul>
 <h2>Pick the transfer if</h2>
