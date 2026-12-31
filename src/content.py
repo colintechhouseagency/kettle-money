@@ -47,6 +47,7 @@ src=['cons','g19','preq','couns'],body='''
 '''+tbl(['Option','Per month','Months','Interest and fees'],[['Keep the cards','$500','{{cm}}','{{ci}}'],['3-year loan','{{lp36}}','36','{{lc36}}'],['5-year loan','{{lp60}}','60','{{lc60}}']])+'''
 <p class="note">Illustration only, not an offer. Assumes no new card charges.</p>
 <p>The three-year loan costs about {{save36}} less for nearly the same payment. The five-year loan frees up far more cash each month but gives back most of the savings. Same debt, same rate; the longer term is what costs you.</p>
+<p>Weighing a 0% balance transfer card too? See <a href="balance-transfer-vs-personal-loan.html">how the two compare</a>.</p>
 '''+trycalc('See what a different rate would do to your own balance.','debt-payoff-calculator.html','Open the calculator')+'''
 <h2>Check these before you sign</h2>
 <ul><li><strong>APR, not just the interest rate.</strong> APR folds in the origination fee, so it’s the fair way to compare two loans.</li>
@@ -67,7 +68,7 @@ short='A HELOC can cut your interest bill, but it turns card debt into debt secu
 src=['heloc','ftche','cons','irs'],body='''
 <h2>What a HELOC is</h2>
 <p>A home equity line of credit works a bit like a credit card with your home as the guarantee. You get a limit and can borrow against it, repay it and borrow again during the draw period, which might last 10 years. After that comes the repayment period, when borrowing stops and the balance has to be paid back.</p>
-<p>A home equity loan is the simpler cousin: one lump sum, usually a fixed rate, and equal payments. If you know exactly how much debt you’re paying off, it’s worth pricing both.</p>
+<p>A home equity loan is the simpler cousin: one lump sum, usually a fixed rate, and equal payments. If you know exactly how much debt you’re paying off, it’s worth pricing both. If a lender suggests replacing your whole mortgage instead, see <a href="heloc-vs-cash-out-refinance.html">HELOC vs. cash-out refinance</a>.</p>
 <h2>The trade you’re making</h2>
 <p>If you stop paying a credit card, your credit suffers and you may be sued. If you stop paying a HELOC, the lender can foreclose. That’s why the rate is usually lower: the lender is taking less risk, and you’re taking more.</p>
 <h2>Why the first payments can mislead you</h2>
@@ -148,8 +149,8 @@ src=['pmms','cons','ftche'],body='''
 <h2>What to do first instead</h2>
 <ol><li><strong>Call your card companies.</strong> The CFPB suggests asking for a lower rate, waived fees or a due date that matches your payday. It costs nothing.</li>
 <li><strong>See what your current payment can do.</strong> A bit more each month may clear the cards sooner than you’d guess.</li>
-<li><strong>Price a personal loan.</strong> The payment is higher, but it ends in a few years and your home isn’t involved.</li>
-<li><strong>Consider a home equity loan or HELOC last.</strong> It’s cheaper each month, and it puts your house behind what used to be card debt.</li></ol>
+<li><strong>Price a <a href="personal-loans-for-debt-consolidation.html">personal loan</a>.</strong> The payment is higher, but it ends in a few years and your home isn’t involved.</li>
+<li><strong>Consider a <a href="heloc-to-pay-off-debt.html">home equity loan or HELOC</a> last.</strong> It’s cheaper each month, and it puts your house behind what used to be card debt.</li></ol>
 '''+trycalc('Compare the two options that leave your mortgage alone.','heloc-vs-personal-loan-calculator.html','HELOC vs. personal loan')+'''
 <h2>When giving it up could still be right</h2>
 <p>There are rare cases. Several separate payments may truly be unaffordable while one is not, or you may need to refinance anyway because of a divorce or a co-owner leaving the loan. Notice that in our example the new mortgage payment is higher, so “it lowers my payment” is a claim to check, not assume.</p>

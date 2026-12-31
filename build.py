@@ -29,7 +29,7 @@ S={ # sources
 }
 NAV=[('index.html#calculators','Calculators'),('index.html#guides','Guides'),('about.html','About'),('how-we-make-money.html','How we make money')]
 mail=lambda:f'<a href="mailto:{C["contact_email"]}">{C["contact_email"]}</a>' if C['contact_email'] else ''
-def shell(slug,title,desc,body,calc='',ld=None,search=''):
+def shell(slug,title,desc,body,calc='',ld=None):
     d=C['domain'].rstrip('/')
     head=f'<link rel="canonical" href="{d}/{"" if slug=="index" else slug}">' if d else '<meta name="robots" content="noindex">'
     nav=''.join(f'<a href="{h}"{" aria-current=page" if h==slug+".html" else ""}>{t}</a>' for h,t in NAV)
@@ -41,7 +41,6 @@ def shell(slug,title,desc,body,calc='',ld=None,search=''):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title>
-{f'<meta name="claude:search" content="{search}">' if search else ''}
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 {head}
@@ -129,7 +128,7 @@ for P in HUBS:
     write(P['slug'],shell(P['slug'],P['title'],P['desc'],body,ld={"@context":"https://schema.org","@type":"CollectionPage","name":P['h1'],"description":P['desc'],"dateModified":UPD(P),"publisher":ORG}))
 for P in PLAIN:
     write(P['slug'],shell(P['slug'],P['title'],P['desc'],f'<article class="wrap"><div class="art"><h1>{P["h1"]}</h1><p class="by">Last updated {nice(UPD(P))}</p>{P["body"]}</div></article>'))
-write('index',shell('index','Kettle Money: clear answers on paying off debt','Free calculators and plain-English guides on personal loans, HELOCs and refinancing, so you can pick the cheapest safe way to pay off debt.',home(),calc='home',ld={"@context":"https://schema.org","@type":"WebSite","name":"Kettle Money"},search='A personal finance website about paying off debt, credit, savings and insurance, with six working calculators and plain-English guides. The home page shows a teal enamel kettle that fills with interest as you move sliders. Also described as a debt payoff calculator or NerdWallet-style money guide site.'))
+write('index',shell('index','Kettle Money: clear answers on paying off debt','Free calculators and plain-English guides on personal loans, HELOCs and refinancing, so you can pick the cheapest safe way to pay off debt.',home(),calc='home',ld={"@context":"https://schema.org","@type":"WebSite","name":"Kettle Money"}))
 for f in ('style.css','calc.js','favicon.svg'): shutil.copy(f'src/{f}',OUT)
 if C['domain']:
     d=C['domain'].rstrip('/')
